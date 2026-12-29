@@ -1,19 +1,27 @@
 id: R3
 title: "Links and citations resolve and the check fails closed"
-statement: "A note's `[[wikilinks]]` and paper citations must resolve to a note or a citekey in the repository; `wiki check` fails closed (exit 2 on findings, 0 on clean)."
+statement: "A note's [[wikilinks]] and declared raw: PDFs must resolve; WIKI.toml and the required directories must exist; `wiki check` fails closed \u2014 exit 2 on findings, 0 on clean."
 rationale: "A knowledge base whose cross references silently rot stops being navigable; the gate is the only thing that keeps it honest."
 priority: must
 phase: "0.1.0"
 state: draft
-features: ["F6"]
+features: ["F1"]
 needs: []
 blocked: false
 criteria:
   - id: R3.1
-    text: "Given a note with a [[wikilink]] naming no note in the repository, when `wiki check` runs, then it reports an unresolved-link finding and exits 2."
+    text: "Given a note with a [[wikilink]] naming no note id or path in the repository, when `wiki check` runs, then it reports an unresolved-link finding and exits 2."
     state: not_run
     evidence_level: none
   - id: R3.2
+    text: "Given a note whose raw: PDF is missing, when `wiki check` runs, then it reports a finding and exits 2; an unclaimed PDF under papers/raw/ is a notice, not a failure."
+    state: not_run
+    evidence_level: none
+  - id: R3.3
+    text: "Given a repository missing WIKI.toml or a required directory, when `wiki check` runs, then it reports a finding and exits 2."
+    state: not_run
+    evidence_level: none
+  - id: R3.4
     text: "Given a clean repository, when `wiki check` runs, then it exits 0 and prints no findings."
     state: not_run
     evidence_level: none

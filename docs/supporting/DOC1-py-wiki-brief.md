@@ -69,12 +69,21 @@ Output is agent-first: `find` emits id, title, one-line summary, path, topics �
   citations, index freshness (regenerate and diff), notation references. Exit 2 on findings.
 - CI: `uv run pytest` on every PR; `david validate/check/doctor` on PRs into `development` only.
 
-## 6. Open questions for the spec (S1)
+## 6. Design rulings (tech-lead consultation, 2026-12-29)
 
-1. Manifest: `WIKI.toml` (owner-scoped, one per repo) and no global catalogue in v0.1.0?
-2. Index storage: derived files in-repo (committed, freshness-gated) vs a cache under `~/.cache`.
-3. Serve renderer: thin wrapper — mkdocs-material (Python) vs Quartz (Node, backlinks/graph) vs
-   docsify (zero-build)? The repo stays plain markdown either way.
-4. Frontmatter schema per kind (`concept`, `paper-note`, `decision`) — exact keys and enums.
-5. `wiki find` matching: frontmatter topic tags and titles only, or full text? Ranking?
-6. Whether `wiki init` also creates a git repository and initial commit.
+1. **Separate small CLI**, not a mode of `julian` — different object model. Copy py-julian's shell:
+   click + hatchling, `src/wiki/`, `docs/` = david model, exit 2 fail-closed. Add PyYAML for
+   frontmatter/`papers.yaml`; stdlib `tomllib` for reads, `tomlkit` for writes.
+2. **Manifest `WIKI.toml`** (name, domain, version, topics[] taxonomy, notation_file, ignore[]) plus
+   a global catalogue `~/.config/wiki/repos.toml` (name -> path) so `wiki serve <repo>` resolves by
+   name outside cwd.
+3. **Objects**: concepts/<slug>.md, papers/notes/<citekey>.md, papers/raw/<citekey>.pdf (LFS,
+   search-ignored), decisions/<id>-<slug>.md, notation.md, AGENTS.md; derived: index/index.json,
+   index/topics.md, index/papers.yaml, llms.txt.
+4. **Index in-repo** (committed, freshness-gated) — no hidden state, identical in CI and for agents.
+5. **Serve = mkdocs-material** behind the `serve` extra, generating a temp mkdocs.yml in cache;
+   wikilinks via mkdocs-roamlinks.
+6. **Decomposition v0.1.0**: F1/S1 scaffold & check (R1–R3, R8), F2/S2 index & query (R4–R6),
+   F3/S3 serve (R7). Cards: PYW-1 scaffold/catalogue/init/doctor -> PYW-2 parser + check ->
+   PYW-3 index + freshness + find + fetch -> PYW-4 serve extra + e2e owner flow.
+7. **v0.2 backlog**: `wiki new` templates, notation-drift lint, deep doctor, SQLite FTS, Quartz/graph.

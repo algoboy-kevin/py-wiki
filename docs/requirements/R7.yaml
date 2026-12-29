@@ -1,11 +1,11 @@
 id: R7
 title: "The wiki is served over HTTP for humans"
-statement: "`wiki serve <repo> --port <n>` serves the wiki's notes rendered over HTTP for human reading, binding 127.0.0.1 unless `--host` is given."
+statement: "`wiki serve <repo> [--port <n>] [--host <h>]` serves the wiki's notes rendered as HTML through a thin mkdocs-material wrapper (the serve optional dependency), resolving <repo> by name from the catalogue, binding 127.0.0.1 unless --host is given."
 rationale: "The owner wants the same repository served locally now and potentially published later (wiki serve <repo name> port ...)."
 priority: should
 phase: "0.1.0"
 state: draft
-features: ["F7"]
+features: ["F3"]
 needs: []
 blocked: false
 criteria:
@@ -14,10 +14,14 @@ criteria:
     state: not_run
     evidence_level: none
   - id: R7.2
-    text: "Given no --host, when serve starts, then it binds 127.0.0.1 only."
+    text: "Given a repo name registered in the catalogue, when `wiki serve <repo>` runs from another directory, then it serves that repository."
     state: not_run
     evidence_level: none
   - id: R7.3
+    text: "Given no --host, when serve starts, then it binds 127.0.0.1 only."
+    state: not_run
+    evidence_level: none
+  - id: R7.4
     text: "Given a port outside 1-65535, when serve runs, then it exits 2."
     state: not_run
     evidence_level: none

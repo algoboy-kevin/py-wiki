@@ -27,7 +27,6 @@ def test_every_declared_verb_exits_2_and_names_its_card():
     runner = CliRunner()
     args = {
         "init": ["wiki-x"],
-        "new": ["concept", "t"],
         "index": [],
         "find": ["q"],
         "fetch": ["id"],

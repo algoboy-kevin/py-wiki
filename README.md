@@ -11,7 +11,6 @@ fresh index.
 
 ```
 wiki init wiki-market-making          # scaffold a knowledge repository
-wiki new concept "inventory control"  # add a concept note
 wiki index                            # rebuild the derived index
 wiki find "markout"                   # search topics, subtopics, papers (text or --json)
 wiki fetch avellaneda-stoikov-2008    # print a note, or one section of it
@@ -51,7 +50,6 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 | command | what it does |
 |---|---|
 | `wiki init <name>` | scaffold a new knowledge repository |
-| `wiki new <kind> <title>` | add a concept note, paper note or decision |
 | `wiki index` | rebuild `llms.txt`, `index/topics.md`, `index/papers.yaml` |
 | `wiki find <query>` | search topics, subtopics and papers; token-efficient text or `--json` |
 | `wiki fetch <id>` | print a note body, or `--section <heading>` |
@@ -63,3 +61,5 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 
 - Scaffold stage: the product brief is `docs/supporting/DOC1-py-wiki-brief.md`, the corpus in
   `docs/`. No verb is implemented yet — every declared verb exits `2` and names its card.
+- v0.1.0 scope: `init`, `index`, `find`, `fetch`, `check`, `doctor`, `serve`. `wiki new` (note
+  templates), notation-drift lint, deep `doctor` and a graph view are v0.2 backlog.

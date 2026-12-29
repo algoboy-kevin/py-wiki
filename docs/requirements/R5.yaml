@@ -1,24 +1,24 @@
 id: R5
 title: "Agents can search topics, subtopics and papers from the CLI"
-statement: "`wiki find <query>` searches topics, subtopics, note titles/summaries and papers and prints token-efficient results (id, title, one-line summary, path, topics) \u2014 never the body \u2014 with `--json` for machines."
-rationale: "This is the owner's ask for a CLI wiki to find topics and subtopics and papers without burning context on bodies."
+statement: "`wiki find <query> [--topics ...] [--type ...] [--json]` searches topics, subtopics, titles and summaries and prints token-efficient rows (id, title, type, topics, path, one-line summary) \u2014 never the body."
+rationale: "The owner asked for a CLI wiki to find topics, subtopics and papers without burning context on bodies."
 priority: must
 phase: "0.1.0"
 state: draft
-features: ["F5"]
+features: ["F2"]
 needs: []
 blocked: false
 criteria:
   - id: R5.1
-    text: "Given notes tagged with topics, when `wiki find <topic>` runs, then it prints one line per match with id, title, summary, path and topics, and no note body."
+    text: "Given notes tagged with topics, when `wiki find <query>` runs, then it prints one compact row per match with id, title, type, topics, path and a one-line summary, and no note body."
     state: not_run
     evidence_level: none
   - id: R5.2
-    text: "Given the same query with --json, when find runs, then it prints a JSON array of objects with those fields."
+    text: "Given --json, when find runs, then it prints a JSON array of objects with those fields."
     state: not_run
     evidence_level: none
   - id: R5.3
-    text: "Given a query matching nothing, when find runs, then it prints no result lines and exits 1."
+    text: "Given a query matching nothing, when find runs, then it prints nothing and exits 1."
     state: not_run
     evidence_level: none
 body: ""

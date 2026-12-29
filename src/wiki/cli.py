@@ -9,14 +9,13 @@ import click
 from wiki import __version__
 
 VERBS = {
-    "init": "PYW-2",
-    "new": "PYW-3",
-    "index": "PYW-4",
-    "find": "PYW-5",
-    "fetch": "PYW-6",
-    "check": "PYW-7",
-    "doctor": "PYW-7",
-    "serve": "PYW-8",
+    "init": "PYW-1",
+    "index": "PYW-3",
+    "find": "PYW-3",
+    "fetch": "PYW-3",
+    "check": "PYW-2",
+    "doctor": "PYW-1",
+    "serve": "PYW-4",
 }
 
 
@@ -25,7 +24,7 @@ def _todo(verb: str) -> None:
     raise SystemExit(2)
 
 
-@click.group(help="Knowledge repositories: init, new, index, find, fetch, check, doctor, serve.")
+@click.group(help="Knowledge repositories: init, index, find, fetch, check, doctor, serve.")
 @click.version_option(__version__, prog_name="wiki")
 def main() -> None:
     pass
@@ -35,13 +34,6 @@ def main() -> None:
 @click.argument("name")
 def cmd_init(name: str) -> None:
     _todo("init")
-
-
-@main.command("new", help="Add a note from its kind template.")
-@click.argument("kind")
-@click.argument("title")
-def cmd_new(kind: str, title: str) -> None:
-    _todo("new")
 
 
 @main.command("index", help="Rebuild the derived index.")

@@ -1,24 +1,28 @@
 id: R2
-title: "Every note carries schema-valid YAML frontmatter by kind"
-statement: "Every note in a wiki is markdown with YAML frontmatter whose required keys are defined per kind (concept, paper-note, decision), and `wiki new <kind> <title>` writes a note from the kind's template."
-rationale: "A fixed schema per kind is what lets an agent filter and route by metadata without reading the body."
+title: "Every note carries schema-valid frontmatter by type"
+statement: "Every note in a wiki is markdown with YAML frontmatter validated per type: concept (concepts/<slug>.md), paper (papers/notes/<citekey>.md), decision (decisions/<id>-<slug>.md); ids are unique and topics must belong to the manifest's taxonomy."
+rationale: "A fixed schema per type is what lets an agent filter and route by metadata without reading the body."
 priority: must
 phase: "0.1.0"
 state: draft
-features: ["F3"]
+features: ["F1"]
 needs: []
 blocked: false
 criteria:
   - id: R2.1
-    text: "Given a wiki repository, when `wiki new concept \"<title>\"` runs, then it writes concepts/<slug>.md with frontmatter carrying id, type, topics, status and a title-derived filename."
+    text: "Given a concept note, when the frontmatter is validated, then id, type: concept, topics[], status in active|draft|deprecated and a summary are required."
     state: not_run
     evidence_level: none
   - id: R2.2
-    text: "Given a note missing a required frontmatter key, when `wiki check` runs, then it reports a finding naming the file and the key, and exits 2."
+    text: "Given a paper note, when the frontmatter is validated, then its filename is the citekey, type: paper and the optional raw: names a PDF under papers/raw/."
     state: not_run
     evidence_level: none
   - id: R2.3
-    text: "Given two notes with the same id, when `wiki check` runs, then it reports a duplicate-id finding and exits 2."
+    text: "Given a decision record, when the frontmatter is validated, then its filename is <id>-<slug>, type: decision and status in accepted|falsified|superseded."
+    state: not_run
+    evidence_level: none
+  - id: R2.4
+    text: "Given a note whose topics name a topic outside WIKI.toml's taxonomy, when `wiki check` runs, then it reports a finding and exits 2."
     state: not_run
     evidence_level: none
 body: ""
