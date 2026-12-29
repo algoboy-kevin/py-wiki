@@ -62,7 +62,7 @@ def _taxonomy(manifest: dict) -> list[str]:
     return [topic.strip() for topic in topics if isinstance(topic, str) and topic.strip()]
 
 
-def _ignored_prefixes(manifest: dict) -> tuple[str, ...]:
+def ignored_prefixes(manifest: dict) -> tuple[str, ...]:
     entries = manifest.get("ignore")
     if not isinstance(entries, list):
         return ()
@@ -130,7 +130,7 @@ def _render_llms(repo: Path, manifest: dict, records: list[NoteRecord]) -> str:
     domain = manifest.get("domain")
     if isinstance(domain, str) and domain.strip():
         lines.extend([f"> {domain.strip()}", ""])
-    for relative_path in _corpus_markdown_files(repo, _ignored_prefixes(manifest)):
+    for relative_path in _corpus_markdown_files(repo, ignored_prefixes(manifest)):
         summary = summaries.get(relative_path)
         lines.append(f"- {relative_path} — {summary}" if summary else f"- {relative_path}")
     return "\n".join(lines) + "\n"
@@ -144,7 +144,7 @@ def _corpus_markdown_files(repo: Path, ignored: tuple[str, ...]) -> list[str]:
             if not name.endswith(".md"):
                 continue
             relative_path = (Path(root) / name).relative_to(repo).as_posix()
-            if any(_is_ignored(relative_path, prefix) for prefix in ignored):
+            if any(is_ignored(relative_path, prefix) for prefix in ignored):
                 continue
             found.append(relative_path)
     return sorted(found)
@@ -155,6 +155,6 @@ def _walks_into(directory: Path, repo: Path) -> bool:
     return relative_path != ".git" and relative_path != DERIVED_DIRECTORY
 
 
-def _is_ignored(relative_path: str, prefix: str) -> bool:
+def is_ignored(relative_path: str, prefix: str) -> bool:
     directory = prefix.rstrip("/")
     return relative_path == directory or relative_path.startswith(f"{directory}/")
