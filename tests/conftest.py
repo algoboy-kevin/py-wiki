@@ -126,6 +126,7 @@ def _frontmatter(metadata: dict) -> str:
 @pytest.fixture
 def wiki(tmp_path, monkeypatch) -> Wiki:
     monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.delenv("XDG_CACHE_HOME", raising=False)
     repo = tmp_path / "wiki-market-making"
     repo.mkdir()
     monkeypatch.chdir(repo)

@@ -23,17 +23,6 @@ def test_help_lists_every_verb():
         assert verb in r.output
 
 
-def test_every_unimplemented_verb_exits_2_and_names_its_card():
-    runner = CliRunner()
-    args = {
-        "serve": ["wiki-x"],
-    }
-    for verb, extra in args.items():
-        r = runner.invoke(main, [verb, *extra])
-        assert r.exit_code == 2, verb
-        assert VERBS[verb] in r.output, verb
-
-
 def test_import_set_is_click_and_stdlib_only():
     code = "import wiki.cli, sys; print(sorted(m for m in sys.modules if m.split('.')[0] not in sys.stdlib_module_names and m != '__main__'))"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)

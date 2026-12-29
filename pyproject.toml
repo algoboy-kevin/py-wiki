@@ -14,6 +14,12 @@ dependencies = [
   "tomlkit>=0.13",
 ]
 
+[project.optional-dependencies]
+serve = [
+  "mkdocs-material>=9.5",
+  "mkdocs-roamlinks-plugin>=0.3",
+]
+
 [project.scripts]
 wiki = "wiki.cli:main"
 

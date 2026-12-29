@@ -44,6 +44,7 @@ Every markdown note carries YAML frontmatter (`id`, `type`, `topics`, `status`, 
 
 ```
 uv tool install git+https://github.com/algoboy-kevin/py-wiki
+uv tool install "py-wiki[serve] @ git+https://github.com/algoboy-kevin/py-wiki"   # with wiki serve
 ```
 
 ## Commands
@@ -56,7 +57,7 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 | `wiki fetch <id>` | print a note body, or `--section <heading>` |
 | `wiki check` | fail-closed gate; exits 2 on findings |
 | `wiki doctor` | report what check cannot: unmanaged files, stale index |
-| `wiki serve <repo> --port` | serve the wiki over HTTP for humans (thin renderer wrapper) |
+| `wiki serve <repo> [--port 4200] [--host 127.0.0.1]` | serve the wiki's notes as a MkDocs Material site; needs the `serve` extra |
 
 ## Status / known limits
 
@@ -65,9 +66,16 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
   taxonomy, wikilink resolution, declared `raw:` PDFs and derived-index freshness; exits 2 on
   findings), `wiki index` (deterministic `index/index.json`, `index/topics.md`,
   `index/papers.yaml`, `llms.txt`), `wiki find` (compact rows or `--json`, exit 1 on no match),
-  `wiki fetch` (body or `--section`, exit 2 on an unknown id) and a minimal `wiki doctor`
-  (catalogue entries pointing at a missing path, missing derived index) are implemented; `serve`
-  still exits `2` and names its card.
+  `wiki fetch` (body or `--section`, exit 2 on an unknown id), a minimal `wiki doctor`
+  (catalogue entries pointing at a missing path, missing derived index) and `wiki serve <repo>`
+  (MkDocs Material + the roamlinks wikilink plugin behind the `serve` extra; resolves `<repo>`
+  from the catalogue or the cwd, writes `mkdocs.yml` under the cache dir and runs
+  `mkdocs serve -a host:port`; exits 2 on a port outside 1–65535 or a missing extra) are
+  implemented.
+- `wiki serve` writes its `mkdocs.yml` to `$XDG_CACHE_HOME/wiki/serve/<repo>/mkdocs.yml`
+  (`~/.cache/wiki/...` when `XDG_CACHE_HOME` is unset) so the repository stays plain markdown.
+- `uv run pytest` needs `uv sync --all-groups --extra serve`: the end-to-end serve test drives a
+  real MkDocs server, and `serve` exits 2 without the extra.
 - The derived index subtopic axis is read from hierarchical topics (`topic/subtopic`); a topic
   with no notes is listed as `(no notes)`.
 - `wiki check` treats a wiki with no derived files at all as unindexed (`wiki doctor` reports the

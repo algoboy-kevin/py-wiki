@@ -25,7 +25,17 @@
   summary — never the body), and exits 1 printing nothing when nothing matches.
 - `wiki fetch <id|path> [--section <heading>] [--json]` prints the note body or only the named
   section; an unknown id, path or section exits 2 naming it.
-- Dependencies: PyYAML, tomlkit.
+- `wiki serve <repo> [--port 4200] [--host 127.0.0.1]` serves the wiki's notes as a MkDocs
+  Material site: `<repo>` resolves from the `~/.config/wiki/repos.toml` catalogue (else the
+  current directory), a `mkdocs.yml` is written to `$XDG_CACHE_HOME/wiki/serve/<repo>/` (default
+  `~/.cache/wiki/serve/<repo>/`), and `mkdocs serve -a host:port` runs with the `search` and
+  `roamlinks` plugins; a port outside 1–65535 or a missing `serve` extra exits 2.
+- The `serve` optional dependency extra (`py-wiki[serve]`) declares `mkdocs-material` and
+  `mkdocs-roamlinks-plugin`; the core install stays click + PyYAML + tomlkit.
+- End-to-end test of the owner's flow: `wiki init wiki-market-making`, concept and paper notes,
+  `index`, `find`, `fetch`, `check`, then `wiki serve` answers rendered HTML from another
+  directory; CI installs the serve extra for the pytest gate.
+- Dependencies: PyYAML, tomlkit; optional extra `serve`: mkdocs-material, mkdocs-roamlinks-plugin.
 
 ## v0.0.0 — scaffold
 

@@ -21,11 +21,6 @@ VERBS = {
 }
 
 
-def _todo(verb: str) -> None:
-    click.echo(f"wiki {verb}: not implemented yet — see card {VERBS[verb]}", err=True)
-    raise SystemExit(2)
-
-
 @click.group(help="Knowledge repositories: init, index, find, fetch, check, doctor, serve.")
 @click.version_option(__version__, prog_name="wiki")
 def main() -> None:
@@ -141,4 +136,12 @@ def cmd_doctor() -> None:
 @click.option("--port", type=int, default=4200, show_default=True)
 @click.option("--host", default="127.0.0.1", show_default=True)
 def cmd_serve(repo: str, port: int, host: str) -> None:
-    _todo("serve")
+    from wiki.serve import ServeError, serve_repo
+
+    try:
+        code = serve_repo(repo, Path.cwd(), port, host)
+    except ServeError as exc:
+        click.echo(f"wiki serve: {exc}", err=True)
+        raise SystemExit(2)
+    if code:
+        raise SystemExit(code)
