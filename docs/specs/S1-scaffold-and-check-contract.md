@@ -2,7 +2,7 @@
 id: S1
 title: "Scaffold and check contract"
 summary: "What WIKI.toml holds, the frontmatter schema per note type, the layout, the catalogue and the findings `wiki check` reports."
-state: draft
+state: implemented
 requirements: ["R1", "R2", "R3", "R8"]
 needs: []
 paths: ["src/wiki/","tests/"]

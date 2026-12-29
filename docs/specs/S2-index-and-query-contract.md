@@ -2,7 +2,7 @@
 id: S2
 title: "Index and query contract"
 summary: "The derived index files, their freshness rule, and the output shape of `wiki find` and `wiki fetch`."
-state: draft
+state: implemented
 requirements: ["R4", "R5", "R6"]
 needs: []
 paths: ["src/wiki/","tests/"]

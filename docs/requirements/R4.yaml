@@ -4,17 +4,19 @@ statement: "`wiki index` regenerates index/index.json, index/topics.md, index/pa
 rationale: "The index is the agent's routing table (progressive disclosure): a stale index sends an agent to the wrong file or none."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F2"]
 needs: []
 blocked: false
 criteria:
   - id: R4.1
     text: "Given a wiki with notes, when `wiki index` runs, then it writes index/index.json, index/topics.md (topic -> subtopic -> notes), index/papers.yaml (citekey, year, tags, status) and llms.txt (one line per file), byte-identically on a second run."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert again.exit_code == 0 and sorted(first) == sorted(DERIVED) and _derived_bytes(wiki.repo) == first and "### hedging" in first["index/topics.md"].decode("utf-8") and _papers(first) == [{"citekey": "avellaneda-stoikov-2008", "year": 2008, "tags": ["quoting"], "status": "active"}] and len(_llms_entries(first)) == 7" -- tests/test_index.py:36'
+    evidence_level: unit
   - id: R4.2
     text: "Given the index was built and then a note was added, when `wiki check` runs, then it reports the derived index as stale and exits 2."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 2 and "derived index is stale" in result.output" -- tests/test_index.py:155'
+    evidence_level: unit
 body: ""

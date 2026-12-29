@@ -1,6 +1,6 @@
 [project]
 name = "py-wiki"
-version = "0.0.0"
+version = "0.1.0"
 description = "The wiki CLI: knowledge repositories (markdown + frontmatter + wikilinks) initialised, indexed, searched, fetched, checked and served."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -10,6 +10,14 @@ keywords = ["knowledge-management", "wiki", "markdown", "cli", "david"]
 
 dependencies = [
   "click>=8.1",
+  "pyyaml>=6",
+  "tomlkit>=0.13",
+]
+
+[project.optional-dependencies]
+serve = [
+  "mkdocs-material>=9.5",
+  "mkdocs-roamlinks-plugin>=0.3",
 ]
 
 [project.scripts]
