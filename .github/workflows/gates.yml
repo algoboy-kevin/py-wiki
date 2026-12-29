@@ -19,7 +19,7 @@ concurrency:
 jobs:
   pytest:
     name: pytest
-    runs-on: ubuntu-latest
+    runs-on: celesto-memory
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
     # when a PR targets `development`, never on a release PR into `main` and
     # never on workflow_dispatch.
     if: github.event_name == 'pull_request' && github.base_ref == 'development'
-    runs-on: ubuntu-latest
+    runs-on: celesto-memory
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
