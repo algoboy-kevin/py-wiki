@@ -11,14 +11,17 @@ blocked: false
 criteria:
   - id: R6.1
     text: "Given a note id or path, when `wiki fetch <id>` runs, then it prints the note's markdown body."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 0 and result.output.startswith("# Markout\n") and MARKOUT_INTRO in result.output and "summary:" not in result.output and "---" not in result.output" -- tests/test_fetch.py:13'
+    evidence_level: unit
   - id: R6.2
     text: "Given a heading that exists in the note, when `wiki fetch <id> --section \"<heading>\"` runs, then it prints only that section's text."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 0 and result.output == "## Quoting\n\nQuote skew widens with inventory.\n" and "Hedging" not in result.output and MARKOUT_INTRO not in result.output" -- tests/test_fetch.py:31'
+    evidence_level: unit
   - id: R6.3
     text: "Given an id that matches no note, when `wiki fetch <id>` runs, then it exits 2 naming the id."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 2 and "no-such-note" in result.output" -- tests/test_fetch.py:40'
+    evidence_level: unit
 body: ""

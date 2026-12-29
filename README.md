@@ -27,6 +27,7 @@ wiki-<topic>/
 ├── notation.md          # canonical symbols and sign conventions
 ├── WIKI.toml            # the manifest: id, slug, title
 ├── index/
+│   ├── index.json       # generated: every note with id, title, type, topics, path, summary
 │   ├── topics.md        # generated: topic -> subtopic -> notes & papers
 │   └── papers.yaml      # generated: machine-readable catalogue
 ├── concepts/            # evergreen, synthesised knowledge (one topic per file)
@@ -50,7 +51,7 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 | command | what it does |
 |---|---|
 | `wiki init <name>` | scaffold a new knowledge repository |
-| `wiki index` | rebuild `llms.txt`, `index/topics.md`, `index/papers.yaml` |
+| `wiki index` | rebuild `index/index.json`, `index/topics.md`, `index/papers.yaml`, `llms.txt` |
 | `wiki find <query>` | search topics, subtopics and papers; token-efficient text or `--json` |
 | `wiki fetch <id>` | print a note body, or `--section <heading>` |
 | `wiki check` | fail-closed gate; exits 2 on findings |
@@ -61,11 +62,16 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 
 - v0.1.0 in progress: `wiki init` (scaffold + catalogue registration), `wiki check` (fail-closed
   gate over manifest, per-type frontmatter schema for concept/paper/decision, unique ids, topic
-  taxonomy, wikilink resolution and declared `raw:` PDFs; exits 2 on findings) and a minimal
-  `wiki doctor` (catalogue entries pointing at a missing path, missing derived index) are
-  implemented; `index`, `find`, `fetch` and `serve` still exit `2` and name their card.
-- `wiki check` does not yet report a stale derived index — the freshness hook is in place for
-  `wiki index`.
+  taxonomy, wikilink resolution, declared `raw:` PDFs and derived-index freshness; exits 2 on
+  findings), `wiki index` (deterministic `index/index.json`, `index/topics.md`,
+  `index/papers.yaml`, `llms.txt`), `wiki find` (compact rows or `--json`, exit 1 on no match),
+  `wiki fetch` (body or `--section`, exit 2 on an unknown id) and a minimal `wiki doctor`
+  (catalogue entries pointing at a missing path, missing derived index) are implemented; `serve`
+  still exits `2` and names its card.
+- The derived index subtopic axis is read from hierarchical topics (`topic/subtopic`); a topic
+  with no notes is listed as `(no notes)`.
+- `wiki check` treats a wiki with no derived files at all as unindexed (`wiki doctor` reports the
+  missing index) and reports a stale index only once some derived file exists.
 - Product brief: `docs/supporting/DOC1-py-wiki-brief.md`; the corpus lives in `docs/`.
 - v0.1.0 scope: `init`, `index`, `find`, `fetch`, `check`, `doctor`, `serve`. `wiki new` (note
   templates), notation-drift lint, deep `doctor` and a graph view are v0.2 backlog.

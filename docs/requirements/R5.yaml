@@ -11,14 +11,17 @@ blocked: false
 criteria:
   - id: R5.1
     text: "Given notes tagged with topics, when `wiki find <query>` runs, then it prints one compact row per match with id, title, type, topics, path and a one-line summary, and no note body."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 0 and rows == ["body-leak  Leak  concept  concepts/body-leak.md  market-making  Body sentinel probe."] and "BODY SENTINEL never printed by find." not in result.output" -- tests/test_find.py:18'
+    evidence_level: unit
   - id: R5.2
     text: "Given --json, when find runs, then it prints a JSON array of objects with those fields."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 0 and json.loads(result.output) == [{"id": "avellaneda-stoikov-2008", "title": "Avellaneda-Stoikov 2008", "type": "paper", "topics": ["market-making"], "path": "papers/notes/avellaneda-stoikov-2008.md", "summary": "Avellaneda-Stoikov quoting model."}]" -- tests/test_find.py:26'
+    evidence_level: unit
   - id: R5.3
     text: "Given a query matching nothing, when find runs, then it prints nothing and exits 1."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 1 and result.output == """ -- tests/test_find.py:34'
+    evidence_level: unit
 body: ""

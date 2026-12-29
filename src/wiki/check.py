@@ -8,6 +8,7 @@ from pathlib import Path
 
 from wiki import scaffold
 from wiki.frontmatter import FrontmatterError, parse_note
+from wiki.index import ManifestError, render_index
 from wiki.schema import NOTE_DIRECTORIES, PAPER, validate_frontmatter, validate_raw
 
 WIKILINK = re.compile(r"\[\[([^\[\]]+)\]\]")
@@ -45,7 +46,20 @@ def run_checks(repo: Path) -> CheckResult:
 
 
 def index_freshness_findings(repo: Path) -> list[str]:
-    return []
+    try:
+        rendered = render_index(repo)
+    except ManifestError:
+        return []
+    if not any((repo / name).exists() for name in rendered):
+        return []
+    findings: list[str] = []
+    for name, expected in rendered.items():
+        target = repo / name
+        if not target.is_file():
+            findings.append(_finding(name, "derived index is stale (missing; regenerate with 'wiki index')"))
+        elif target.read_bytes() != expected.encode("utf-8"):
+            findings.append(_finding(name, "derived index is stale (differs; regenerate with 'wiki index')"))
+    return findings
 
 
 def _load_taxonomy(repo: Path, findings: list[str]) -> set[str] | None:
