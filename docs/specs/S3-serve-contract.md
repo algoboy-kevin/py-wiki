@@ -2,7 +2,7 @@
 id: S3
 title: "Serve contract"
 summary: "How `wiki serve` resolves a repo and serves it through the renderer behind an optional extra."
-state: draft
+state: implemented
 requirements: ["R7"]
 needs: []
 paths: ["src/wiki/","tests/"]
