@@ -4,7 +4,7 @@ statement: "`wiki serve <repo> [--port <n>] [--host <h>]` serves the wiki's note
 rationale: "The owner wants the same repository served locally now and potentially published later (wiki serve <repo name> port ...)."
 priority: should
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F3"]
 needs: []
 blocked: false
