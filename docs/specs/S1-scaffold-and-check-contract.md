@@ -13,14 +13,22 @@ body: ""
 ## The layout `wiki init` writes
 
     WIKI.toml               manifest: name, domain, version, topics[] (taxonomy), notation_file, ignore[]
-    AGENTS.md               rules for agents working in the corpus
+    AGENTS.md               static guide for agents in the corpus — no david managed block
+    README.md               human front page
     notation.md             canonical symbols and sign conventions
+    .gitattributes          papers/raw/*.pdf -> Git LFS
     llms.txt                generated (R4)
     index/                  derived: index.json, topics.md, papers.yaml (R4)
     concepts/<slug>.md      type: concept
     papers/notes/<citekey>.md  type: paper
     papers/raw/<citekey>.pdf   immutable, LFS, ignored by search and gates
     decisions/<id>-<slug>.md   type: decision
+
+## Boundary
+
+A wiki repository is **not a david workspace**: `wiki init` writes no `.david/` and no `docs/` directory,
+and its `AGENTS.md` carries no david managed block (unlike the py-wiki CLI repo itself, which is a
+david workspace). The wiki layout above is the whole structure.
 
 ## Frontmatter
 
