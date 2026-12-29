@@ -1,0 +1,24 @@
+id: R2
+title: "Every note carries schema-valid YAML frontmatter by kind"
+statement: "Every note in a wiki is markdown with YAML frontmatter whose required keys are defined per kind (concept, paper-note, decision), and `wiki new <kind> <title>` writes a note from the kind's template."
+rationale: "A fixed schema per kind is what lets an agent filter and route by metadata without reading the body."
+priority: must
+phase: "0.1.0"
+state: draft
+features: ["F3"]
+needs: []
+blocked: false
+criteria:
+  - id: R2.1
+    text: "Given a wiki repository, when `wiki new concept \"<title>\"` runs, then it writes concepts/<slug>.md with frontmatter carrying id, type, topics, status and a title-derived filename."
+    state: not_run
+    evidence_level: none
+  - id: R2.2
+    text: "Given a note missing a required frontmatter key, when `wiki check` runs, then it reports a finding naming the file and the key, and exits 2."
+    state: not_run
+    evidence_level: none
+  - id: R2.3
+    text: "Given two notes with the same id, when `wiki check` runs, then it reports a duplicate-id finding and exits 2."
+    state: not_run
+    evidence_level: none
+body: ""

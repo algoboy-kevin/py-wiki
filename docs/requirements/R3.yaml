@@ -1,0 +1,20 @@
+id: R3
+title: "Links and citations resolve and the check fails closed"
+statement: "A note's `[[wikilinks]]` and paper citations must resolve to a note or a citekey in the repository; `wiki check` fails closed (exit 2 on findings, 0 on clean)."
+rationale: "A knowledge base whose cross references silently rot stops being navigable; the gate is the only thing that keeps it honest."
+priority: must
+phase: "0.1.0"
+state: draft
+features: ["F6"]
+needs: []
+blocked: false
+criteria:
+  - id: R3.1
+    text: "Given a note with a [[wikilink]] naming no note in the repository, when `wiki check` runs, then it reports an unresolved-link finding and exits 2."
+    state: not_run
+    evidence_level: none
+  - id: R3.2
+    text: "Given a clean repository, when `wiki check` runs, then it exits 0 and prints no findings."
+    state: not_run
+    evidence_level: none
+body: ""

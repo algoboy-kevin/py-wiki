@@ -1,0 +1,24 @@
+id: R1
+title: "A wiki repository is scaffolded by one command"
+statement: "A single `wiki init <name>` command creates a complete, checkable knowledge repository in the current or named directory, with its manifest and directory layout."
+rationale: "Without a scaffold every wiki starts from a hand-made layout and the index and gate have nothing stable to work against."
+priority: must
+phase: "0.1.0"
+state: draft
+features: ["F2"]
+needs: []
+blocked: false
+criteria:
+  - id: R1.1
+    text: "Given an empty directory, when `wiki init <name>` runs, then it creates WIKI.toml, AGENTS.md, notation.md, concepts/, papers/notes/, papers/raw/, decisions/ and index/."
+    state: not_run
+    evidence_level: none
+  - id: R1.2
+    text: "Given a scaffolded repository, when WIKI.toml is read, then it carries the wiki's id (slug), title and a schema version."
+    state: not_run
+    evidence_level: none
+  - id: R1.3
+    text: "Given a directory that already holds a WIKI.toml, when `wiki init` runs there, then it refuses with exit 2 and writes nothing."
+    state: not_run
+    evidence_level: none
+body: ""

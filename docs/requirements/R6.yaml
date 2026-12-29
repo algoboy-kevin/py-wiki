@@ -1,0 +1,24 @@
+id: R6
+title: "Agents can fetch a note body or one section via the CLI"
+statement: "`wiki fetch <id>` prints a note's body from the CLI; `--section <heading>` prints only that section, and an unknown id exits 2 naming the id."
+rationale: "Find locates; fetch is the second half of the same loop and must be precise enough to read one section at a time."
+priority: must
+phase: "0.1.0"
+state: draft
+features: ["F5"]
+needs: []
+blocked: false
+criteria:
+  - id: R6.1
+    text: "Given a note id, when `wiki fetch <id>` runs, then it prints the note's markdown body."
+    state: not_run
+    evidence_level: none
+  - id: R6.2
+    text: "Given a heading that exists in the note, when `wiki fetch <id> --section \"<heading>\"` runs, then it prints only that section's text."
+    state: not_run
+    evidence_level: none
+  - id: R6.3
+    text: "Given an id that matches no note, when `wiki fetch <id>` runs, then it exits 2 naming the id."
+    state: not_run
+    evidence_level: none
+body: ""

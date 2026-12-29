@@ -1,0 +1,20 @@
+id: R4
+title: "The derived index maps topics, subtopics and papers and stays fresh"
+statement: "`wiki index` regenerates llms.txt, index/topics.md and index/papers.yaml from the notes' frontmatter, and `wiki check` fails when the committed index is stale."
+rationale: "The index is the agent's routing table (progressive disclosure): a stale index sends an agent to the wrong file or none."
+priority: must
+phase: "0.1.0"
+state: draft
+features: ["F4"]
+needs: []
+blocked: false
+criteria:
+  - id: R4.1
+    text: "Given a wiki with notes, when `wiki index` runs, then it writes llms.txt (one line per file), index/topics.md (topic -> subtopic -> notes) and index/papers.yaml (citekey, year, tags, status)."
+    state: not_run
+    evidence_level: none
+  - id: R4.2
+    text: "Given the index was built and then a note was added, when `wiki check` runs, then it reports the index as stale and exits 2."
+    state: not_run
+    evidence_level: none
+body: ""

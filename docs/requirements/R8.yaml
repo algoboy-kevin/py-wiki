@@ -1,0 +1,20 @@
+id: R8
+title: "wiki doctor reports what check cannot"
+statement: "`wiki doctor` reports conditions `wiki check` does not fail on: unmanaged markdown files outside the known directories, a missing derived index, and template drift."
+rationale: "Warnings never fail a build; they need their own surface so problems stay visible."
+priority: should
+phase: "0.1.0"
+state: draft
+features: ["F6"]
+needs: []
+blocked: false
+criteria:
+  - id: R8.1
+    text: "Given a markdown file at the repo root that is not AGENTS.md or notation.md, when `wiki doctor` runs, then it reports an unmanaged-file notice."
+    state: not_run
+    evidence_level: none
+  - id: R8.2
+    text: "Given a wiki whose derived index was never built, when `wiki doctor` runs, then it reports a missing-index notice."
+    state: not_run
+    evidence_level: none
+body: ""

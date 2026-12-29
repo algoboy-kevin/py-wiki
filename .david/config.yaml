@@ -1,0 +1,11 @@
+schema_version: 1
+slug: "py-wiki"
+name: "Py Wiki"
+docs_root: "docs"
+release_branch: "main"
+active_card_statuses:
+  in_progress: "active"
+  todo: "active"
+approval_gates: []
+phases: ["0.1.0"]
+agents_md: "AGENTS.md"
