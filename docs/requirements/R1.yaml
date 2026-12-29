@@ -25,4 +25,12 @@ criteria:
     text: "Given a directory that already holds a WIKI.toml, when `wiki init` runs there, then it refuses with exit 2 and writes nothing."
     state: not_run
     evidence_level: none
+  - id: R1.5
+    text: "Given a scaffolded wiki repository, when its tree is listed, then it carries no .david/ and no docs/ directory (a wiki repo is not a david workspace), and its AGENTS.md has no david managed block."
+    state: not_run
+    evidence_level: none
+  - id: R1.6
+    text: "Given a scaffolded wiki repository, when its root is listed, then it carries README.md and .gitattributes marking papers/raw/*.pdf for Git LFS."
+    state: not_run
+    evidence_level: none
 body: ""
