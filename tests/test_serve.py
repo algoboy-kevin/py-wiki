@@ -1,5 +1,8 @@
-"""wiki serve: repo resolution, the cache mkdocs.yml, the mkdocs launch, the extra, and bad ports."""
+"""wiki serve: repo resolution, the cache mkdocs.yml, nav and titles, the mkdocs launch, the extra, bad ports."""
 
+import json
+import os
+import re
 import subprocess
 import sys
 import tomllib
@@ -7,10 +10,21 @@ from pathlib import Path
 
 import pytest
 import yaml
+from click.testing import CliRunner
 
 from wiki import serve
+from wiki.cli import main
 
 PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
+
+TITLED_MANIFEST = """name = "wiki-market-making"
+title = "Market Making Knowledge"
+domain = "market making"
+version = "0.1.0"
+topics = ["market-making"]
+notation_file = "notation.md"
+ignore = ["papers/raw/"]
+"""
 
 
 class _Completed:
@@ -32,6 +46,13 @@ def _config_path() -> Path:
     return Path.home() / ".cache" / "wiki" / "serve" / "wiki-market-making" / "mkdocs.yml"
 
 
+def _served_config(wiki, monkeypatch) -> dict:
+    _capture_launch(monkeypatch)
+    result = wiki.cli("serve", "wiki-market-making")
+    assert result.exit_code == 0, result.output
+    return yaml.safe_load(_config_path().read_text(encoding="utf-8"))
+
+
 def test_serve_writes_a_cache_mkdocs_yml_and_launches_mkdocs_on_loopback_4200(wiki, monkeypatch):
     launched = _capture_launch(monkeypatch)
 
@@ -44,6 +65,10 @@ def test_serve_writes_a_cache_mkdocs_yml_and_launches_mkdocs_on_loopback_4200(wi
         "docs_dir": str(wiki.repo.resolve()),
         "theme": {"name": "material"},
         "plugins": ["search", "roamlinks"],
+        "nav": [
+            {"wiki-market-making": "README.md"},
+            {"Notation": "notation.md"},
+        ],
     }
     assert launched == [
         (
@@ -114,3 +139,134 @@ def test_serve_extra_declares_mkdocs_material_and_the_roamlinks_plugin():
         requirement.split("=")[0].split(">")[0].split("<")[0].split("[")[0].strip() for requirement in requirements
     }
     assert {"mkdocs-material", "mkdocs-roamlinks-plugin"} <= names
+
+
+def test_site_name_is_the_manifest_title_falling_back_to_the_name_when_empty(wiki, monkeypatch):
+    (wiki.repo / "WIKI.toml").write_text(TITLED_MANIFEST, encoding="utf-8")
+    titled = _served_config(wiki, monkeypatch)["site_name"]
+    (wiki.repo / "WIKI.toml").write_text(
+        TITLED_MANIFEST.replace('title = "Market Making Knowledge"', 'title = ""'), encoding="utf-8"
+    )
+    empty = _served_config(wiki, monkeypatch)["site_name"]
+
+    assert (titled, empty) == ("Market Making Knowledge", "wiki-market-making")
+
+
+def test_site_name_falls_back_to_the_manifest_name_when_title_is_absent(wiki, monkeypatch):
+    config = _served_config(wiki, monkeypatch)
+
+    assert config["site_name"] == "wiki-market-making"
+
+
+def test_scaffolded_wiki_nav_is_the_titled_home_then_notation(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.delenv("XDG_CACHE_HOME", raising=False)
+    repo = tmp_path / "wiki-market-making"
+    repo.mkdir()
+    monkeypatch.chdir(repo)
+    assert CliRunner().invoke(main, ["init", "wiki-market-making"]).exit_code == 0
+    stored = tomllib.loads((repo / "WIKI.toml").read_text(encoding="utf-8"))
+    _capture_launch(monkeypatch)
+
+    result = CliRunner().invoke(main, ["serve", "wiki-market-making"])
+
+    config = yaml.safe_load(_config_path().read_text(encoding="utf-8"))
+    assert result.exit_code == 0 and stored["title"] == "" and config["site_name"] == "wiki-market-making"
+    assert config["nav"] == [{"wiki-market-making": "README.md"}, {"Notation": "notation.md"}]
+
+
+def test_nav_lists_the_titled_home_then_sections_and_never_agents_md_or_the_derived_index(wiki, monkeypatch):
+    (wiki.repo / "WIKI.toml").write_text(TITLED_MANIFEST, encoding="utf-8")
+    wiki.seed()
+    wiki.cli("index")
+
+    config = _served_config(wiki, monkeypatch)
+
+    nav = config["nav"]
+    assert nav[0] == {"Market Making Knowledge": "README.md"} and "AGENTS.md" not in yaml.safe_dump(nav)
+    assert nav == [
+        {"Market Making Knowledge": "README.md"},
+        {"Concepts": [{"Markout": "concepts/markout.md"}]},
+        {"Papers": [{"Avellaneda-Stoikov 2008": "papers/notes/avellaneda-stoikov-2008.md"}]},
+        {"Decisions": [{"Adopt Avellaneda-Stoikov": "decisions/dec-001-adopt-avellaneda.md"}]},
+        {"Notation": "notation.md"},
+    ]
+    assert "index/" not in yaml.safe_dump(nav)
+
+
+CONCEPT_PAGES = {
+    "concepts/titled.md": "concepts/titled/index.html",
+    "concepts/headed.md": "concepts/headed/index.html",
+    "concepts/bare.md": "concepts/bare/index.html",
+}
+
+
+def _rendered_title(path: Path) -> str:
+    match = re.search(r"<title>(.*?)</title>", path.read_text(encoding="utf-8"))
+    assert match is not None
+    return match.group(1)
+
+
+def test_note_title_drives_the_nav_label_page_title_and_index_title_with_fallbacks(wiki, tmp_path):
+    (wiki.repo / "WIKI.toml").write_text(TITLED_MANIFEST, encoding="utf-8")
+    wiki.concept(filename="titled.md", title="Custom Title", body="# Heading Ignored\n\nText.\n")
+    wiki.concept(filename="headed.md", body="# From Heading\n\nText.\n")
+    wiki.concept(filename="bare.md", body="No heading at all.\n")
+    wiki.cli("index")
+    config_path = serve.render_config(wiki.repo, tmp_path / "serve-config")
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    site_dir = tmp_path / "rendered-site"
+
+    build = subprocess.run(
+        [sys.executable, "-m", "mkdocs", "build", "-f", str(config_path), "-d", str(site_dir)],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "NO_MKDOCS_2_WARNING": "1"},
+    )
+
+    assert build.returncode == 0, build.stderr
+    nav_labels = {path: label for entry in config["nav"][1]["Concepts"] for label, path in entry.items()}
+    index_titles = {
+        entry["path"]: entry["title"]
+        for entry in json.loads((wiki.repo / "index" / "index.json").read_text(encoding="utf-8"))["notes"]
+    }
+    page_titles = {
+        note: _rendered_title(site_dir / page).removesuffix(" - Market Making Knowledge")
+        for note, page in CONCEPT_PAGES.items()
+    }
+    expected = {"concepts/titled.md": "Custom Title", "concepts/headed.md": "From Heading", "concepts/bare.md": "bare"}
+
+    assert nav_labels == index_titles == page_titles == expected
+
+
+def test_rendered_home_page_title_is_the_manifest_title(wiki, tmp_path):
+    (wiki.repo / "WIKI.toml").write_text(TITLED_MANIFEST, encoding="utf-8")
+    config_path = serve.render_config(wiki.repo, tmp_path / "serve-config")
+    site_dir = tmp_path / "rendered-site"
+
+    build = subprocess.run(
+        [sys.executable, "-m", "mkdocs", "build", "-f", str(config_path), "-d", str(site_dir)],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "NO_MKDOCS_2_WARNING": "1"},
+    )
+
+    assert build.returncode == 0, build.stderr
+    home_title = _rendered_title(site_dir / "index.html")
+    assert home_title == "Market Making Knowledge"
+
+
+def test_ignored_paths_never_appear_in_the_nav(wiki, monkeypatch):
+    ignored = TITLED_MANIFEST.replace(
+        'ignore = ["papers/raw/"]',
+        'ignore = ["papers/raw/", "concepts/archive/", "decisions/"]',
+    )
+    (wiki.repo / "WIKI.toml").write_text(ignored, encoding="utf-8")
+    wiki.concept(filename="kept.md", body="# Kept\n\nText.\n")
+    wiki.concept(filename="archive/old.md", note_id="old", body="# Old\n\nText.\n")
+    wiki.decision()
+
+    config = _served_config(wiki, monkeypatch)
+
+    nav = config["nav"]
+    assert nav[1] == {"Concepts": [{"Kept": "concepts/kept.md"}]} and "archive" not in yaml.safe_dump(nav) and "decisions/" not in yaml.safe_dump(nav)

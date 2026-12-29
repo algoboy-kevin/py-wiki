@@ -74,6 +74,11 @@ uv tool install "py-wiki[serve] @ git+https://github.com/algoboy-kevin/py-wiki" 
   implemented.
 - `wiki serve` writes its `mkdocs.yml` to `$XDG_CACHE_HOME/wiki/serve/<repo>/mkdocs.yml`
   (`~/.cache/wiki/...` when `XDG_CACHE_HOME` is unset) so the repository stays plain markdown.
+- v0.1.1: `wiki serve` writes an explicit `nav` from the manifest — README home labelled with
+  the manifest `title` (or `name`), then Concepts, Papers, Decisions, Notation — excluding
+  `AGENTS.md`, `ignore` paths and the derived `index/`; `site_name` and the nav come from
+  `WIKI.toml` `title` (fallback `name`), and note pages take an optional frontmatter `title`
+  for the nav label, page title and `index.json` title (fallback: first heading → slug).
 - `uv run pytest` needs `uv sync --all-groups --extra serve`: the end-to-end serve test drives a
   real MkDocs server, and `serve` exits 2 without the extra.
 - The derived index subtopic axis is read from hierarchical topics (`topic/subtopic`); a topic

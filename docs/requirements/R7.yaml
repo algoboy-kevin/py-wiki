@@ -27,6 +27,6 @@ criteria:
   - id: R7.4
     text: "Given a port outside 1-65535, when serve runs, then it exits 2."
     state: passed
-    evidence: '"assert result.exit_code == 2 and "outside 1-65535" in result.output and launched == []" -- tests/test_serve.py:97'
+    evidence: '"assert result.exit_code == 2 and "outside 1-65535" in result.output and launched == []" -- tests/test_serve.py:122'
     evidence_level: unit
 body: ""
