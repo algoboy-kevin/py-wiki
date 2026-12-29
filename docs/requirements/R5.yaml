@@ -4,7 +4,7 @@ statement: "`wiki find <query> [--topics ...] [--type ...] [--json]` searches to
 rationale: "The owner asked for a CLI wiki to find topics, subtopics and papers without burning context on bodies."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F2"]
 needs: []
 blocked: false

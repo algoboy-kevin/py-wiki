@@ -4,7 +4,7 @@ statement: "`wiki index` regenerates index/index.json, index/topics.md, index/pa
 rationale: "The index is the agent's routing table (progressive disclosure): a stale index sends an agent to the wrong file or none."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F2"]
 needs: []
 blocked: false

@@ -2,7 +2,7 @@
 id: F2
 title: "Index and query"
 layer: "query"
-state: planned
+state: shipped
 needs: ["F1"]
 optional_needs: []
 specs: ["S2"]

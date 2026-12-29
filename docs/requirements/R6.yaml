@@ -4,7 +4,7 @@ statement: "`wiki fetch <id|path> [--section <heading>]` prints a note's body or
 rationale: "Find locates; fetch is the second half of the same loop and must be precise enough to read one section at a time."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F2"]
 needs: []
 blocked: false
