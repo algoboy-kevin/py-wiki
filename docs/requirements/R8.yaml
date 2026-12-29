@@ -4,7 +4,7 @@ statement: "`wiki doctor` reports the environment problems `wiki check` does not
 rationale: "Warnings never fail a build; they need their own surface so problems stay visible."
 priority: should
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F1"]
 needs: []
 blocked: false

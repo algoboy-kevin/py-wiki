@@ -4,7 +4,7 @@ statement: "`wiki init <name>` creates a knowledge repository \u2014 WIKI.toml m
 rationale: "Every wiki needs a manifest the gate and the index can read, and a name other verbs resolve from any directory."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F1"]
 needs: []
 blocked: false
