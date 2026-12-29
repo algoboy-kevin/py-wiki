@@ -26,9 +26,6 @@ def test_help_lists_every_verb():
 def test_every_unimplemented_verb_exits_2_and_names_its_card():
     runner = CliRunner()
     args = {
-        "index": [],
-        "find": ["q"],
-        "fetch": ["id"],
         "serve": ["wiki-x"],
     }
     for verb, extra in args.items():
