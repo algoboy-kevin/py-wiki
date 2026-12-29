@@ -17,7 +17,7 @@ criteria:
   - id: R1.2
     text: "Given a scaffolded repository, when WIKI.toml is read, then it carries name, domain, version, the topics taxonomy, notation_file and ignore."
     state: passed
-    evidence: '"assert set(manifest) == {"name", "domain", "version", "topics", "notation_file", "ignore"}" -- tests/test_init.py:36'
+    evidence: '"assert set(manifest) == {"name", "title", "domain", "version", "topics", "notation_file", "ignore"}" -- tests/test_init.py:36'
     evidence_level: unit
   - id: R1.3
     text: "Given a repository initialised with a name, when the global catalogue ~/.config/wiki/repos.toml is read, then it records name -> path for that repository."
