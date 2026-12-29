@@ -4,7 +4,7 @@ statement: "A note's [[wikilinks]] and declared raw: PDFs must resolve; WIKI.tom
 rationale: "A knowledge base whose cross references silently rot stops being navigable; the gate is the only thing that keeps it honest."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F1"]
 needs: []
 blocked: false

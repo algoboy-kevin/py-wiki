@@ -2,7 +2,7 @@
 id: F1
 title: "Scaffold and check"
 layer: "model"
-state: in_progress
+state: shipped
 needs: []
 optional_needs: []
 specs: ["S1"]

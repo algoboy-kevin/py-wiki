@@ -4,7 +4,7 @@ statement: "Every note in a wiki is markdown with YAML frontmatter validated per
 rationale: "A fixed schema per type is what lets an agent filter and route by metadata without reading the body."
 priority: must
 phase: "0.1.0"
-state: draft
+state: done
 features: ["F1"]
 needs: []
 blocked: false
