@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.0 — the wiki CLI: init, check, index, find, fetch, serve (2026-12-29)
 
 - Repository bootstrapped: david workspace (`.david/`, `docs/`), AGENTS/CONTRIBUTING/README, CI
   gates workflow.
