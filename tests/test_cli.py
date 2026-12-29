@@ -2,6 +2,8 @@
 
 import subprocess
 import sys
+import tomllib
+from pathlib import Path
 
 import click
 from click.testing import CliRunner
@@ -9,11 +11,15 @@ from click.testing import CliRunner
 from wiki import __version__
 from wiki.cli import VERBS, main
 
+PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
 
-def test_version():
+
+def test_version_prints_the_package_version_that_pyproject_declares():
     r = CliRunner().invoke(main, ["--version"])
+    declared_version = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"]["version"]
     assert r.exit_code == 0
-    assert __version__ in r.output
+    assert r.output == f"wiki, version {__version__}\n"
+    assert __version__ == declared_version
 
 
 def test_help_lists_every_verb():

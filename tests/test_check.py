@@ -143,6 +143,17 @@ def test_concept_type_must_be_concept(tmp_path, monkeypatch):
     assert result.exit_code == 2 and "'type' must be 'concept'" in result.output
 
 
+def test_concept_title_is_optional_and_must_be_a_non_empty_string(tmp_path, monkeypatch):
+    repo = _wiki(tmp_path, monkeypatch)
+    _concept(repo, title="Markout after fills")
+    assert _check(repo, monkeypatch).exit_code == 0
+
+    _concept(repo, title='""')
+    result = _check(repo, monkeypatch)
+
+    assert result.exit_code == 2 and "'title' must be a non-empty string" in result.output
+
+
 def test_paper_requires_type_paper_and_summary(tmp_path, monkeypatch):
     repo = _wiki(tmp_path, monkeypatch)
     _raw_pdf(repo)

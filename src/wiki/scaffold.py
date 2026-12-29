@@ -35,7 +35,8 @@ The layout below is the whole structure.
 ## Rules
 
 - Every note is markdown with YAML frontmatter: `id`, `type`, `topics`, `status`, `summary`;
-  add `assumptions` on concept/paper notes when relevant and `raw` on a paper note.
+  add `title` (optional, the page and nav label), `assumptions` on concept/paper notes when
+  relevant and `raw` on a paper note.
 - Every topic in a note must appear in the `topics` taxonomy in `WIKI.toml`.
 - `status`: concept `active|draft|deprecated`; decision `accepted|falsified|superseded`.
 - Cross-reference notes with `[[wikilinks]]` to an id or a path in this repository.
@@ -54,7 +55,7 @@ Canonical symbols and sign conventions for this wiki. Record every symbol used i
 
 GITATTRIBUTES = "papers/raw/*.pdf filter=lfs diff=lfs merge=lfs -text\n"
 
-README_MD = """# {name}
+README_MD = """# Home
 
 A knowledge repository managed by the `wiki` CLI.
 
@@ -92,7 +93,7 @@ def scaffold(name: str, target: Path) -> Path:
         (path / ".gitkeep").touch()
 
     (target / "AGENTS.md").write_text(AGENTS_MD)
-    (target / "README.md").write_text(README_MD.format(name=name))
+    (target / "README.md").write_text(README_MD)
     (target / "notation.md").write_text(NOTATION_MD)
     (target / ".gitattributes").write_text(GITATTRIBUTES)
     (target / MANIFEST_FILE).write_text(_manifest_toml(name))
@@ -105,6 +106,7 @@ def scaffold(name: str, target: Path) -> Path:
 def _manifest_toml(name: str) -> str:
     doc = tomlkit.document()
     doc["name"] = name
+    doc["title"] = ""
     doc["domain"] = ""
     doc["version"] = "0.1.0"
     doc["topics"] = []

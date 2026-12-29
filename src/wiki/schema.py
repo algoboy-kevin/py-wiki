@@ -34,6 +34,8 @@ def validate_frontmatter(metadata: dict, relative_path: str, note_type: str) -> 
         problems.append("'topics' must be a list of strings")
     if "summary" in metadata and not _is_nonempty_string(metadata["summary"]):
         problems.append("'summary' must be a non-empty string")
+    if "title" in metadata and not _is_nonempty_string(metadata["title"]):
+        problems.append("'title' must be a non-empty string")
     if "status" in metadata and not _is_valid_status(metadata["status"], note_type):
         choices = STATUS_CHOICES.get(note_type)
         if choices is None:

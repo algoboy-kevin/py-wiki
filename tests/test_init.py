@@ -33,11 +33,20 @@ def test_manifest_carries_required_fields(tmp_path, monkeypatch):
     repo = _scaffolded(tmp_path, monkeypatch)
     manifest = tomllib.loads((repo / "WIKI.toml").read_text())
 
-    assert set(manifest) == {"name", "domain", "version", "topics", "notation_file", "ignore"}
+    assert set(manifest) == {"name", "title", "domain", "version", "topics", "notation_file", "ignore"}
     assert manifest["name"] == "wiki-market-making"
+    assert manifest["title"] == ""
     assert manifest["notation_file"] == "notation.md"
     assert isinstance(manifest["topics"], list)
     assert isinstance(manifest["ignore"], list)
+
+
+def test_init_manifest_carries_title_and_readme_h1_is_not_the_slug(tmp_path, monkeypatch):
+    repo = _scaffolded(tmp_path, monkeypatch)
+    manifest = tomllib.loads((repo / "WIKI.toml").read_text(encoding="utf-8"))
+    heading = next(line for line in (repo / "README.md").read_text(encoding="utf-8").splitlines() if line.strip())
+
+    assert "title" in manifest and heading.startswith("# ") and "wiki-market-making" not in heading
 
 
 def test_catalogue_records_name_to_path(tmp_path, monkeypatch):

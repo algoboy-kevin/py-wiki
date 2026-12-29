@@ -80,15 +80,29 @@ def _read_record(repo: Path, path: Path, note_type: str) -> NoteRecord | None:
     )
 
 
+def page_title(path: Path) -> str:
+    try:
+        document = parse_note(path)
+    except FrontmatterError:
+        return _first_heading(path.read_text(encoding="utf-8", errors="replace")) or path.stem
+    note_id = document.metadata.get("id")
+    fallback = note_id.strip() if isinstance(note_id, str) and note_id.strip() else path.stem
+    return _title(document.metadata, document.body, fallback)
+
+
 def _title(metadata: dict, body: str, fallback: str) -> str:
     title = metadata.get("title")
     if isinstance(title, str) and title.strip():
         return title.strip()
-    for line in body.splitlines():
+    return _first_heading(body) or fallback
+
+
+def _first_heading(text: str) -> str | None:
+    for line in text.splitlines():
         match = HEADING_LINE.match(line)
         if match and len(match.group(1)) == 1:
             return match.group(2).strip()
-    return fallback
+    return None
 
 
 def _year(value: object) -> int | str | None:
