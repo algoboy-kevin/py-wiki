@@ -29,7 +29,6 @@ def test_every_unimplemented_verb_exits_2_and_names_its_card():
         "index": [],
         "find": ["q"],
         "fetch": ["id"],
-        "check": [],
         "serve": ["wiki-x"],
     }
     for verb, extra in args.items():
