@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.1.1 — served wiki navigation and page titles from metadata
+
+- `WIKI.toml` gains a human `title` (`name` stays the catalogue slug); `wiki init` scaffolds
+  `title = ""` and a README whose H1 is `# Home` rather than the slug.
+- `wiki serve` writes `site_name` from `title` (falling back to `name`) and an explicit `nav`:
+  the manifest-titled home (`README.md`), then Concepts, Papers, Decisions and Notation.
+  `AGENTS.md`, paths under `ignore` and the derived `index/` are never listed; sections with
+  no pages are omitted.
+- Note pages are labelled by frontmatter `title` (optional, now validated as a non-empty
+  string), then the first heading, then the slug; the nav label, the served page title and
+  `index.json` `title` use the same order. Existing wikis with no manifest or note `title`
+  serve through the fallbacks.
+- End-to-end served HTML check: MkDocs renders `<title>` from the nav label for the home and
+  for notes with and without a frontmatter title.
+
 ## v0.1.0 — the wiki CLI: init, check, index, find, fetch, serve (2026-12-29)
 
 - Repository bootstrapped: david workspace (`.david/`, `docs/`), AGENTS/CONTRIBUTING/README, CI

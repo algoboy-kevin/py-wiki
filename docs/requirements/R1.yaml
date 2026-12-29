@@ -17,26 +17,26 @@ criteria:
   - id: R1.2
     text: "Given a scaffolded repository, when WIKI.toml is read, then it carries name, domain, version, the topics taxonomy, notation_file and ignore."
     state: passed
-    evidence: '"assert set(manifest) == {"name", "domain", "version", "topics", "notation_file", "ignore"}" -- tests/test_init.py:36'
+    evidence: '"assert set(manifest) == {"name", "title", "domain", "version", "topics", "notation_file", "ignore"}" -- tests/test_init.py:36'
     evidence_level: unit
   - id: R1.3
     text: "Given a repository initialised with a name, when the global catalogue ~/.config/wiki/repos.toml is read, then it records name -> path for that repository."
     state: passed
-    evidence: '"assert repos["wiki-market-making"] == str(repo.resolve())" -- tests/test_init.py:49'
+    evidence: '"assert repos["wiki-market-making"] == str(repo.resolve())" -- tests/test_init.py:58'
     evidence_level: unit
   - id: R1.4
     text: "Given a directory that already holds a WIKI.toml, when `wiki init` runs there, then it refuses with exit 2 and writes nothing."
     state: passed
-    evidence: '"assert result.exit_code == 2 and unchanged" -- tests/test_init.py:74'
+    evidence: '"assert result.exit_code == 2 and unchanged" -- tests/test_init.py:83'
     evidence_level: unit
   - id: R1.5
     text: "Given a scaffolded wiki repository, when its tree is listed, then it carries no .david/ and no docs/ directory (a wiki repo is not a david workspace), and its AGENTS.md has no david managed block."
     state: passed
-    evidence: '"carries_david_workspace = (repo / ".david").exists() or (repo / "docs").exists() or "david:begin" in agents" -- tests/test_init.py:83'
+    evidence: '"carries_david_workspace = (repo / ".david").exists() or (repo / "docs").exists() or "david:begin" in agents" -- tests/test_init.py:92'
     evidence_level: unit
   - id: R1.6
     text: "Given a scaffolded wiki repository, when its root is listed, then it carries README.md and .gitattributes marking papers/raw/*.pdf for Git LFS."
     state: passed
-    evidence: '"assert (repo / "README.md").is_file() and "papers/raw/*.pdf filter=lfs" in (repo / ".gitattributes").read_text()" -- tests/test_init.py:91'
+    evidence: '"assert (repo / "README.md").is_file() and "papers/raw/*.pdf filter=lfs" in (repo / ".gitattributes").read_text()" -- tests/test_init.py:100'
     evidence_level: unit
 body: ""

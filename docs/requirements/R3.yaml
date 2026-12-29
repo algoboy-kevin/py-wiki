@@ -12,17 +12,17 @@ criteria:
   - id: R3.1
     text: "Given a note with a [[wikilink]] naming no note id or path in the repository, when `wiki check` runs, then it reports an unresolved-link finding and exits 2."
     state: passed
-    evidence: '"assert result.exit_code == 2 and "unresolved wikilink ''[[no-such-note]]''" in result.output" -- tests/test_check.py:215'
+    evidence: '"assert result.exit_code == 2 and "unresolved wikilink ''[[no-such-note]]''" in result.output" -- tests/test_check.py:226'
     evidence_level: unit
   - id: R3.2
     text: "Given a note whose raw: PDF is missing, when `wiki check` runs, then it reports a finding and exits 2; an unclaimed PDF under papers/raw/ is a notice, not a failure."
     state: passed
-    evidence: '"assert result.exit_code == 2 and "raw PDF ''avellaneda-stoikov-2008.pdf'' is missing from papers/raw/" in result.output and "notice: papers/raw/orphan.pdf: unclaimed PDF" in result.output and "finding: papers/raw/orphan.pdf" not in result.output" -- tests/test_check.py:237'
+    evidence: '"assert result.exit_code == 2 and "raw PDF ''avellaneda-stoikov-2008.pdf'' is missing from papers/raw/" in result.output and "notice: papers/raw/orphan.pdf: unclaimed PDF" in result.output and "finding: papers/raw/orphan.pdf" not in result.output" -- tests/test_check.py:248'
     evidence_level: unit
   - id: R3.3
     text: "Given a repository missing WIKI.toml or a required directory, when `wiki check` runs, then it reports a finding and exits 2."
     state: passed
-    evidence: '"assert result.exit_code == 2 and "finding: WIKI.toml: manifest is missing" in result.output and "finding: decisions/: required directory is missing" in result.output" -- tests/test_check.py:258'
+    evidence: '"assert result.exit_code == 2 and "finding: WIKI.toml: manifest is missing" in result.output and "finding: decisions/: required directory is missing" in result.output" -- tests/test_check.py:269'
     evidence_level: unit
   - id: R3.4
     text: "Given a clean repository, when `wiki check` runs, then it exits 0 and prints no findings."
