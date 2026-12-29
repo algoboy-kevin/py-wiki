@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+import wiki
 from wiki import catalogue, scaffold
 from wiki.index import ignored_prefixes, is_ignored
 from wiki.notes import page_title
@@ -19,6 +20,14 @@ HOME_PAGE = "README.md"
 NOTATION_LABEL = "Notation"
 DEFAULT_NOTATION_FILE = "notation.md"
 NOTE_SECTIONS = (("Concepts", "concepts"), ("Papers", "papers/notes"), ("Decisions", "decisions"))
+REPO_URL = "https://github.com/algoboy-kevin/py-wiki"
+FOOTER_OVERRIDE_DIR = "overrides"
+FOOTER_PARTIAL = """<div class="md-copyright">
+  <div class="md-copyright__highlight">
+    wiki v{{ config.extra.wiki_version }} — <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener">{{ config.extra.repo_url | replace("https://", "") }}</a>
+  </div>
+</div>
+"""
 
 
 class ServeError(Exception):
@@ -63,18 +72,26 @@ def require_serve_extra() -> None:
 
 def render_config(repo: Path, config_dir: Path) -> Path:
     config_dir.mkdir(parents=True, exist_ok=True)
+    _write_footer_override(config_dir)
     config_path = config_dir / "mkdocs.yml"
     manifest = _load_manifest(repo)
     site_title = _site_title(repo, manifest)
     config = {
         "site_name": site_title,
         "docs_dir": str(repo),
-        "theme": {"name": "material"},
+        "theme": {"name": "material", "custom_dir": FOOTER_OVERRIDE_DIR},
         "plugins": ["search", ROAMLINKS_PLUGIN],
+        "extra": {"wiki_version": wiki.__version__, "repo_url": REPO_URL},
         "nav": _render_nav(repo, manifest, site_title),
     }
     config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
     return config_path
+
+
+def _write_footer_override(config_dir: Path) -> None:
+    partials = config_dir / FOOTER_OVERRIDE_DIR / "partials"
+    partials.mkdir(parents=True, exist_ok=True)
+    (partials / "copyright.html").write_text(FOOTER_PARTIAL, encoding="utf-8")
 
 
 def serve_repo(repo_name: str, cwd: Path, port: int, host: str) -> int:

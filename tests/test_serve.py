@@ -12,7 +12,7 @@ import pytest
 import yaml
 from click.testing import CliRunner
 
-from wiki import serve
+from wiki import __version__, serve
 from wiki.cli import main
 
 PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
@@ -60,15 +60,15 @@ def test_serve_writes_a_cache_mkdocs_yml_and_launches_mkdocs_on_loopback_4200(wi
 
     config_path = _config_path()
     assert result.exit_code == 0 and config_path.is_file()
-    assert yaml.safe_load(config_path.read_text(encoding="utf-8")) == {
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    assert config == {
         "site_name": "wiki-market-making",
         "docs_dir": str(wiki.repo.resolve()),
-        "theme": {"name": "material"},
+        "theme": {"name": "material", "custom_dir": "overrides"},
         "plugins": ["search", "roamlinks"],
-        "nav": [
-            {"wiki-market-making": "README.md"},
-            {"Notation": "notation.md"},
-        ],
+        "extra": {"wiki_version": __version__,
+                  "repo_url": "https://github.com/algoboy-kevin/py-wiki"},
+        "nav": [{"wiki-market-making": "README.md"}, {"Notation": "notation.md"}],
     }
     assert launched == [
         (
@@ -270,3 +270,53 @@ def test_ignored_paths_never_appear_in_the_nav(wiki, monkeypatch):
 
     nav = config["nav"]
     assert nav[1] == {"Concepts": [{"Kept": "concepts/kept.md"}]} and "archive" not in yaml.safe_dump(nav) and "decisions/" not in yaml.safe_dump(nav)
+
+
+def _build_site(config_path: Path, site_dir: Path) -> Path:
+    build = subprocess.run(
+        [sys.executable, "-m", "mkdocs", "build", "-f", str(config_path), "-d", str(site_dir)],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "NO_MKDOCS_2_WARNING": "1"},
+    )
+    assert build.returncode == 0, build.stderr
+    return site_dir
+
+
+def test_served_config_carries_the_running_wiki_version_and_repo_url(wiki, monkeypatch):
+    import wiki as wiki_package
+
+    config = _served_config(wiki, monkeypatch)
+
+    assert config["extra"] == {"wiki_version": wiki_package.__version__, "repo_url": "https://github.com/algoboy-kevin/py-wiki"}
+
+
+def test_rendered_pages_footer_shows_the_running_wiki_version_and_repo_link(wiki, tmp_path, monkeypatch):
+    import wiki as wiki_package
+
+    monkeypatch.setattr(wiki_package, "__version__", "9.9.9")
+    wiki.concept()
+    config_path = serve.render_config(wiki.repo, tmp_path / "serve-config")
+    site_dir = _build_site(config_path, tmp_path / "rendered-site")
+
+    for page in (site_dir / "index.html", site_dir / "concepts" / "markout" / "index.html"):
+        html = page.read_text(encoding="utf-8")
+        assert "wiki v9.9.9" in html and '<a href="https://github.com/algoboy-kevin/py-wiki"' in html
+        assert "github.com/algoboy-kevin/py-wiki</a>" in html
+
+
+def test_configured_extra_tracks_a_newer_installed_version_without_re_scaffolding(wiki, tmp_path, monkeypatch):
+    import wiki as wiki_package
+
+    installed_version = wiki_package.__version__
+    (wiki.repo / "WIKI.toml").write_text(TITLED_MANIFEST, encoding="utf-8")
+    config_dir = tmp_path / "serve-config"
+    first = serve.render_config(wiki.repo, config_dir)
+    first_version = yaml.safe_load(first.read_text(encoding="utf-8"))["extra"]["wiki_version"]
+    monkeypatch.setattr(wiki_package, "__version__", "0.2.0")
+    second = serve.render_config(wiki.repo, config_dir)
+    site_dir = _build_site(second, tmp_path / "rendered-site")
+
+    assert first_version == installed_version
+    assert yaml.safe_load(second.read_text(encoding="utf-8"))["extra"]["wiki_version"] == "0.2.0"
+    assert "wiki v0.2.0" in (site_dir / "index.html").read_text(encoding="utf-8")
