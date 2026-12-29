@@ -67,7 +67,16 @@ def cmd_fetch(id: str, section: str | None, as_json: bool) -> None:
 
 @main.command("check", help="Fail-closed gate: schema, links, citations, index freshness.")
 def cmd_check() -> None:
-    _todo("check")
+    from wiki.check import run_checks
+
+    result = run_checks(Path.cwd())
+    for finding in result.findings:
+        click.echo(finding)
+    for notice in result.notices:
+        click.echo(notice)
+    if result.findings:
+        raise SystemExit(2)
+    click.echo("wiki check: clean")
 
 
 @main.command("doctor", help="Report what check cannot.")

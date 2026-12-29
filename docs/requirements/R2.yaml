@@ -11,18 +11,22 @@ blocked: false
 criteria:
   - id: R2.1
     text: "Given a concept note, when the frontmatter is validated, then id, type: concept, topics[], status in active|draft|deprecated and a summary are required."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert all(outcomes) and bad_status.exit_code == 2 and "''status'' must be one of active|draft|deprecated" in bad_status.output" -- tests/test_check.py:134'
+    evidence_level: unit
   - id: R2.2
     text: "Given a paper note, when the frontmatter is validated, then its filename is the citekey, type: paper and the optional raw: names a PDF under papers/raw/."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 2 and "citekey filename ''quant-2010''" in result.output and "''type'' must be ''paper''" in result.output and "''raw'' must name a PDF directly under papers/raw/" in result.output" -- tests/test_check.py:166'
+    evidence_level: unit
   - id: R2.3
     text: "Given a decision record, when the frontmatter is validated, then its filename is <id>-<slug>, type: decision and status in accepted|falsified|superseded."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 2 and "must be ''<id>-<slug>'' for id ''dec-001''" in result.output and "''type'' must be ''decision''" in result.output and "''status'' must be one of accepted|falsified|superseded" in result.output" -- tests/test_check.py:187'
+    evidence_level: unit
   - id: R2.4
     text: "Given a note whose topics name a topic outside WIKI.toml's taxonomy, when `wiki check` runs, then it reports a finding and exits 2."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert result.exit_code == 2 and "topic ''astrology'' is not in the WIKI.toml taxonomy" in result.output" -- tests/test_check.py:196'
+    evidence_level: unit
 body: ""

@@ -10,6 +10,10 @@
   exit 2 and writes nothing when WIKI.toml already exists.
 - Minimal `wiki doctor` reports a catalogue entry pointing at a missing path and a wiki with no
   derived index (`index/index.json`); notices exit 0.
+- `wiki check` (fail-closed, exit 2 on findings): manifest and required directories, YAML
+  frontmatter parser with per-type schema for concept, paper and decision notes, unique ids,
+  topics in the `WIKI.toml` taxonomy, `[[wikilink]]` resolution to an id or repo path, declared
+  `raw:` PDFs (an unclaimed PDF is a notice), and the index-freshness hook for `wiki index`.
 - Dependencies: PyYAML, tomlkit.
 
 ## v0.0.0 — scaffold

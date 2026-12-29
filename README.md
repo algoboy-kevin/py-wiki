@@ -59,9 +59,13 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 
 ## Status / known limits
 
-- v0.1.0 in progress: `wiki init` (scaffold + catalogue registration) and a minimal `wiki doctor`
-  (catalogue entries pointing at a missing path, missing derived index) are implemented; `index`,
-  `find`, `fetch`, `check` and `serve` still exit `2` and name their card.
+- v0.1.0 in progress: `wiki init` (scaffold + catalogue registration), `wiki check` (fail-closed
+  gate over manifest, per-type frontmatter schema for concept/paper/decision, unique ids, topic
+  taxonomy, wikilink resolution and declared `raw:` PDFs; exits 2 on findings) and a minimal
+  `wiki doctor` (catalogue entries pointing at a missing path, missing derived index) are
+  implemented; `index`, `find`, `fetch` and `serve` still exit `2` and name their card.
+- `wiki check` does not yet report a stale derived index — the freshness hook is in place for
+  `wiki index`.
 - Product brief: `docs/supporting/DOC1-py-wiki-brief.md`; the corpus lives in `docs/`.
 - v0.1.0 scope: `init`, `index`, `find`, `fetch`, `check`, `doctor`, `serve`. `wiki new` (note
   templates), notation-drift lint, deep `doctor` and a graph view are v0.2 backlog.
