@@ -61,7 +61,7 @@ uv tool install "py-wiki[serve] @ git+https://github.com/algoboy-kevin/py-wiki" 
 
 ## Status / known limits
 
-- v0.1.0 in progress: `wiki init` (scaffold + catalogue registration), `wiki check` (fail-closed
+- v0.1.0 (released): `wiki init` (scaffold + catalogue registration), `wiki check` (fail-closed
   gate over manifest, per-type frontmatter schema for concept/paper/decision, unique ids, topic
   taxonomy, wikilink resolution, declared `raw:` PDFs and derived-index freshness; exits 2 on
   findings), `wiki index` (deterministic `index/index.json`, `index/topics.md`,
