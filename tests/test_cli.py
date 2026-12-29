@@ -23,15 +23,13 @@ def test_help_lists_every_verb():
         assert verb in r.output
 
 
-def test_every_declared_verb_exits_2_and_names_its_card():
+def test_every_unimplemented_verb_exits_2_and_names_its_card():
     runner = CliRunner()
     args = {
-        "init": ["wiki-x"],
         "index": [],
         "find": ["q"],
         "fetch": ["id"],
         "check": [],
-        "doctor": [],
         "serve": ["wiki-x"],
     }
     for verb, extra in args.items():
