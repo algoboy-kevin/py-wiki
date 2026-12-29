@@ -4,6 +4,8 @@ Import set: click and the standard library only. Heavier modules are imported in
 the command that needs them.
 """
 
+from pathlib import Path
+
 import click
 
 from wiki import __version__
@@ -33,7 +35,14 @@ def main() -> None:
 @main.command("init", help="Scaffold a knowledge repository.")
 @click.argument("name")
 def cmd_init(name: str) -> None:
-    _todo("init")
+    from wiki.scaffold import AlreadyInitialized, scaffold
+
+    try:
+        path = scaffold(name, Path.cwd())
+    except AlreadyInitialized as exc:
+        click.echo(f"wiki init: {exc}", err=True)
+        raise SystemExit(2)
+    click.echo(f"initialised {name} at {path}")
 
 
 @main.command("index", help="Rebuild the derived index.")
@@ -63,7 +72,13 @@ def cmd_check() -> None:
 
 @main.command("doctor", help="Report what check cannot.")
 def cmd_doctor() -> None:
-    _todo("doctor")
+    from wiki.doctor import collect_notices
+
+    notices = collect_notices(Path.cwd())
+    for notice in notices:
+        click.echo(notice)
+    if not notices:
+        click.echo("wiki doctor: no notices")
 
 
 @main.command("serve", help="Serve the wiki over HTTP for humans.")

@@ -59,7 +59,9 @@ uv tool install git+https://github.com/algoboy-kevin/py-wiki
 
 ## Status / known limits
 
-- Scaffold stage: the product brief is `docs/supporting/DOC1-py-wiki-brief.md`, the corpus in
-  `docs/`. No verb is implemented yet — every declared verb exits `2` and names its card.
+- v0.1.0 in progress: `wiki init` (scaffold + catalogue registration) and a minimal `wiki doctor`
+  (catalogue entries pointing at a missing path, missing derived index) are implemented; `index`,
+  `find`, `fetch`, `check` and `serve` still exit `2` and name their card.
+- Product brief: `docs/supporting/DOC1-py-wiki-brief.md`; the corpus lives in `docs/`.
 - v0.1.0 scope: `init`, `index`, `find`, `fetch`, `check`, `doctor`, `serve`. `wiki new` (note
   templates), notation-drift lint, deep `doctor` and a graph view are v0.2 backlog.
