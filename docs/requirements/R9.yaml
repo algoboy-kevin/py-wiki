@@ -1,0 +1,32 @@
+id: R9
+title: "The served wiki navigation is titled from metadata and hides the agent guide"
+statement: "`wiki serve` builds an explicit nav titled from metadata: the manifest title for the site and home, the note frontmatter title for pages, AGENTS.md excluded and WIKI.toml ignore honoured."
+rationale: "Without an explicit nav MkDocs walks the repo root: AGENTS.md becomes a page, the slug repeats three times and pages are titled by filename."
+priority: must
+phase: "0.1.1"
+state: draft
+features: ["F4"]
+needs: []
+blocked: false
+criteria:
+  - id: R9.1
+    text: "Given a wiki whose WIKI.toml carries a title, when `wiki serve` builds mkdocs.yml, then site_name is that title (falling back to the manifest name when title is absent)."
+    state: not_run
+    evidence_level: none
+  - id: R9.2
+    text: "Given a served wiki, when the navigation is rendered, then AGENTS.md is not in the nav and the first entry is the README home labelled with the manifest title."
+    state: not_run
+    evidence_level: none
+  - id: R9.3
+    text: "Given a note with a frontmatter title, when the site and the index are rendered, then the nav label, page title and index.json title use it (falling back to the first heading, then the slug)."
+    state: not_run
+    evidence_level: none
+  - id: R9.4
+    text: "Given `wiki init <name>`, then WIKI.toml carries a title key and the README template does not repeat the wiki name as its H1."
+    state: not_run
+    evidence_level: none
+  - id: R9.5
+    text: "Given a WIKI.toml ignore entry, when the served navigation is rendered, then files under the ignored path are not listed in the nav."
+    state: not_run
+    evidence_level: none
+body: ""
