@@ -11,18 +11,22 @@ blocked: false
 criteria:
   - id: R10.1
     text: "Given the installed CLI, when `wiki --version` runs, then it prints the package version that `pyproject.toml` declares."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert r.output == f"wiki, version {__version__}\n"" -- tests/test_cli.py:21'
+    evidence_level: unit
   - id: R10.2
     text: "Given a wiki served by `wiki serve`, when any page is rendered, then the page shows the wiki CLI version that served it and a link to https://github.com/algoboy-kevin/py-wiki."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert "wiki v9.9.9" in html and ''<a href="https://github.com/algoboy-kevin/py-wiki"'' in html" -- tests/test_serve.py:304'
+    evidence_level: integration
   - id: R10.3
     text: "Given a different released version, when `wiki serve` renders the site, then the version shown is the running package's version (no hard-coded string)."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert "wiki v0.2.0" in (site_dir / "index.html").read_text(encoding="utf-8")" -- tests/test_serve.py:322'
+    evidence_level: integration
   - id: R10.4
     text: "Given `wiki serve` writes its mkdocs.yml, then the config carries the version and the repository URL (extra) and the theme renders them in the footer."
-    state: not_run
-    evidence_level: none
+    state: passed
+    evidence: '"assert config["extra"] == {"wiki_version": wiki_package.__version__, "repo_url": "https://github.com/algoboy-kevin/py-wiki"}" -- tests/test_serve.py:291'
+    evidence_level: unit
 body: ""
