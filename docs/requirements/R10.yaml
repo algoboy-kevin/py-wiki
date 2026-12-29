@@ -4,7 +4,7 @@ statement: "`wiki --version` prints the package version, and a served wiki shows
 rationale: "A served wiki must say which tool version built it, and a reader who likes the project must be able to find it."
 priority: should
 phase: "0.1.1"
-state: draft
+state: done
 features: ["F5"]
 needs: []
 blocked: false

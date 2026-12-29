@@ -2,7 +2,7 @@
 id: S5
 title: "Version visibility in the served site"
 summary: "The served wiki names the wiki CLI version that built it and links the py-wiki repository; wiki --version prints the package version."
-state: draft
+state: implemented
 requirements: ["R10"]
 needs: []
 paths: ["src/wiki/serve.py","tests/"]

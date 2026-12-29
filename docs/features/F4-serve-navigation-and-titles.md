@@ -2,7 +2,7 @@
 id: F4
 title: "Serve navigation and titles"
 layer: "serve"
-state: planned
+state: shipped
 needs: ["F3"]
 optional_needs: []
 specs: ["S4"]

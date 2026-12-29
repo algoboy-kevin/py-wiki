@@ -4,7 +4,7 @@ statement: "`wiki serve` builds an explicit nav titled from metadata: the manife
 rationale: "Without an explicit nav MkDocs walks the repo root: AGENTS.md becomes a page, the slug repeats three times and pages are titled by filename."
 priority: must
 phase: "0.1.1"
-state: draft
+state: done
 features: ["F4"]
 needs: []
 blocked: false

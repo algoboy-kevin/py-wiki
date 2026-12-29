@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.1 — served wiki navigation and page titles from metadata
+## v0.1.1 — served wiki navigation and page titles from metadata (2026-12-29)
 
 - `WIKI.toml` gains a human `title` (`name` stays the catalogue slug); `wiki init` scaffolds
   `title = ""` and a README whose H1 is `# Home` rather than the slug.
@@ -14,6 +14,10 @@
   serve through the fallbacks.
 - End-to-end served HTML check: MkDocs renders `<title>` from the nav label for the home and
   for notes with and without a frontmatter title.
+- Version visibility (issue #8): `wiki serve` writes `extra.wiki_version` (the running
+  `wiki.__version__`, never a constant) and `extra.repo_url` into the generated `mkdocs.yml`
+  and overrides the theme footer so every page shows `wiki v<X.Y.Z> — github.com/algoboy-kevin/py-wiki`
+  linking the repository; `wiki --version` prints the package version (tested).
 
 ## v0.1.0 — the wiki CLI: init, check, index, find, fetch, serve (2026-12-29)
 

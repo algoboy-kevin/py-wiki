@@ -2,7 +2,7 @@
 id: F5
 title: "Version visibility"
 layer: "serve"
-state: planned
+state: shipped
 needs: ["F3"]
 optional_needs: []
 specs: ["S5"]

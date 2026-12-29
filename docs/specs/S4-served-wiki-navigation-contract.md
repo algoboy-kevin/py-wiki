@@ -2,7 +2,7 @@
 id: S4
 title: "The served wiki navigation contract"
 summary: "site_name and nav from metadata: manifest title, note frontmatter title, AGENTS.md excluded, ignore honoured."
-state: draft
+state: implemented
 requirements: ["R9"]
 needs: []
 paths: ["src/wiki/serve.py","src/wiki/schema.py","tests/"]
